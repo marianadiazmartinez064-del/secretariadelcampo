@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Secretaría del Campo</title>
+</head>
+<body>
+  <header>
+    <h1>Secretaría del Campo</h1>
+    <p>Delegación Regional de Desarrollo Agropecuario XI Amecameca</p>
+    
+    <nav>
+      <div>
+        <span>¿Quiénes somos?</span>
+        <p>Somos una iniciativa de la Secretaría del Campo que conecta a productores con consumidores, promoviendo el desarrollo rural y el comercio justo en la región.</p>
+      </div>
+      
+      <div>
+        <button onclick="document.getElementById('menuPanel').style.display = 'block';">Menú</button>
+        <div id="menuPanel" style="display: none;">
+          <h4>Sesión</h4>
+          <button onclick="window.location.href='login.php'">Iniciar sesión</button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div>
+      <label for="municipioSelect">Seleccione un municipio:</label>
+      <select id="municipioSelect">
+        <option value="">Seleccione un municipio</option>
+        <option value="Amecameca">Amecameca</option>
+        <option value="Atlautla">Atlautla</option>
+        <option value="Ayapango">Ayapango</option>
+        <option value="Chalco">Chalco</option>
+        <option value="Cocotitlán">Cocotitlán</option>
+        <option value="Ecatzingo">Ecatzingo</option>
+        <option value="Juchitepec">Juchitepec</option>
+        <option value="Ozumba">Ozumba</option>
+        <option value="Temamatla">Temamatla</option>
+        <option value="Tenango del Aire">Tenango del Aire</option>
+        <option value="Tepetlixpa">Tepetlixpa</option>
+        <option value="Tlalmanalco">Tlalmanalco</option>
+        <option value="Valle de Chalco">Valle de Chalco</option>
+      </select>
+    </div>
+
+    <!-- Cuadro del mapa simplificado -->
+    <div id="map" style="height: 400px; width: 100%; border: 2px solid black; display: flex; align-items: center; justify-content: center; background-color: #f0f0f0;">
+      <h2>MAPA</h2>
+    </div>
+    
+    <div id="info"></div>
+  </main>
+
+  <footer>
+    © 2025 Secretaría del Campo – Delegación Regional de Desarrollo Agropecuario XI Amecameca. Todos los derechos reservados.
+  </footer>
+
+  <script>
+    const municipios = {
+      "Amecameca": { id: 1, coords: [19.1206, -98.7656] },
+      "Atlautla": { id: 2, coords: [19.0500, -98.7000] },
+      "Ayapango": { id: 3, coords: [19.1000, -98.8000] },
+      "Chalco": { id: 4, coords: [19.2647, -98.8975] },
+      "Cocotitlán": { id: 5, coords: [19.2500, -98.8500] },
+      "Ecatzingo": { id: 6, coords: [18.9500, -98.7500] },
+      "Juchitepec": { id: 7, coords: [19.0500, -98.8500] },
+      "Ozumba": { id: 8, coords: [19.0300, -98.8000] },
+      "Temamatla": { id: 9, coords: [19.2300, -98.8700] },
+      "Tenango del Aire": { id: 10, coords: [19.2000, -98.8500] },
+      "Tepetlixpa": { id: 11, coords: [19.0000, -98.7500] },
+      "Tlalmanalco": { id: 12, coords: [19.2000, -98.8000] },
+      "Valle de Chalco": { id: 13, coords: [19.2900, -98.9400] }
+    };
+
+    document.getElementById('municipioSelect').addEventListener('change', e => {
+      const nombre = e.target.value;
+      const data = municipios[nombre];
+      if (!data) return;
+
+      document.getElementById('info').innerHTML = `
+        <h3>Municipio seleccionado: ${nombre}</h3>
+        <div>
+          <button onclick="window.location.href='municipio.php?id=${data.id}'">
+            Ir a ${nombre}
+          </button>
+        </div>
+      `;
+    });
+
+    document.addEventListener('click', function(e) {
+      const panel = document.getElementById('menuPanel');
+      const isInside = e.target.closest('#menuPanel');
+      const isButton = e.target.closest('button');
+      if (!isInside && !isButton) {
+        panel.style.display = 'none';
+      }
+    });
+  </script>
+</body>
+</html>
